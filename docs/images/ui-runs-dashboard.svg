@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <rect width="960" height="480" fill="#0a0f1a"/>
+  <text x="40" y="55" fill="#a5b4fc" font-family="ui-sans-serif" font-size="28" font-weight="600">FlowAI  Run dashboard (live)</text>
+  <text x="40" y="95" fill="#9ca3af" font-size="16">Task status colors + WebSocket log stream (tokens &amp; tool calls)</text>
+  <rect x="50" y="130" width="280" height="100" rx="8" fill="#1f2937" stroke="#374151"/>
+  <text x="70" y="165" fill="#9ca3af" font-size="12">Node task-1</text>
+  <text x="70" y="195" fill="#4ade80" font-size="14">completed (×1)</text>
+  <rect x="360" y="130" width="280" height="100" rx="8" fill="#1f2937" stroke="#374151"/>
+  <text x="380" y="165" fill="#9ca3af" font-size="12">Node task-2</text>
+  <text x="380" y="195" fill="#fbbf24" font-size="14">running (×1)</text>
+  <rect x="50" y="250" width="860" height="150" rx="8" fill="#0f172a" stroke="#1e3a5f"/>
+  <text x="70" y="290" fill="#5eead4" font-size="12" font-family="monospace">log_chunk: token stream&</text>
+  <text x="70" y="320" fill="#6ee7b7" font-size="12" font-family="monospace">tool: web_search ’ preview&</text>
+</svg>

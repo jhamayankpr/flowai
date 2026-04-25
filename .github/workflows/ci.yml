@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: flowai
+          POSTGRES_PASSWORD: flowai
+          POSTGRES_DB: flowai
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U flowai -d flowai"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql+asyncpg://flowai:flowai@localhost:5432/flowai
+      DATABASE_URL_SYNC: postgresql://flowai:flowai@localhost:5432/flowai
+      REDIS_URL: redis://127.0.0.1:6379/0
+      CELERY_BROKER_URL: redis://127.0.0.1:6379/1
+      CELERY_RESULT_BACKEND: redis://127.0.0.1:6379/2
+      NEXTAUTH_SECRET: ci-test-secret-please-change-12345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install backend
+        run: pip install -r backend/requirements.txt
+      - name: Alembic upgrade
+        working-directory: backend
+        run: alembic upgrade head
+      - name: Pytest
+        working-directory: backend
+        run: python -m pytest tests/ -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        working-directory: frontend
+        run: npm install
+      - name: Build
+        working-directory: frontend
+        env:
+          NEXTAUTH_SECRET: build
+          NEXTAUTH_URL: http://localhost:3000
+        run: npm run build
